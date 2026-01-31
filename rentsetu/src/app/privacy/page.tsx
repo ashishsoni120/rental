@@ -75,9 +75,9 @@ export default function PrivacyPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
-                    className="bg-blue-50 dark:bg-blue-950/30 rounded-2xl p-6 mb-8 border border-blue-200 dark:border-blue-800"
+                    className="bg-[hsl(var(--primary))/0.1] rounded-2xl p-6 mb-8 border border-[hsl(var(--primary))/0.3]"
                 >
-                    <p className="text-blue-800 dark:text-blue-200">
+                    <p className="text-[hsl(var(--foreground))]">
                         <strong>Your privacy matters to us.</strong> This policy explains how RentSetu
                         collects, uses, and protects your personal information in compliance with Indian
                         data protection laws and best practices.

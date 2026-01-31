@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import {
@@ -12,12 +13,6 @@ import {
     User,
     ChevronDown,
     Globe,
-    Camera,
-    Laptop,
-    Speaker,
-    Wrench,
-    Sofa,
-    Car,
     LogOut,
     LayoutDashboard,
 } from "lucide-react";
@@ -27,27 +22,11 @@ import { useUserStore } from "@/store/user-store";
 import { t, Language } from "@/lib/translations";
 import { cn } from "@/lib/utils";
 
-const categoryIcons: Record<string, React.ElementType> = {
-    cameras: Camera,
-    electronics: Laptop,
-    "event-equipment": Speaker,
-    tools: Wrench,
-    furniture: Sofa,
-    vehicles: Car,
-};
 
-const categories = [
-    { slug: "cameras", key: "categories.cameras" },
-    { slug: "electronics", key: "categories.electronics" },
-    { slug: "event-equipment", key: "categories.eventEquipment" },
-    { slug: "tools", key: "categories.tools" },
-    { slug: "furniture", key: "categories.furniture" },
-    { slug: "vehicles", key: "categories.vehicles" },
-];
 
 export function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+
     const [isLanguageOpen, setIsLanguageOpen] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
 
@@ -75,8 +54,13 @@ export function Navbar() {
                 <div className="flex h-16 items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-                        <div className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center">
-                            <span className="text-white font-bold text-lg">R</span>
+                        <div className="w-10 h-10 relative rounded-xl overflow-hidden">
+                            <Image
+                                src="/logo.jpg"
+                                alt="RentSetu Logo"
+                                fill
+                                className="object-cover"
+                            />
                         </div>
                         <span className="font-bold text-xl hidden sm:block">RentSetu</span>
                     </Link>
@@ -90,46 +74,7 @@ export function Navbar() {
                             {t("nav.home", language)}
                         </Link>
 
-                        {/* Categories Dropdown */}
-                        <div
-                            className="relative"
-                            onMouseEnter={() => setIsCategoriesOpen(true)}
-                            onMouseLeave={() => setIsCategoriesOpen(false)}
-                        >
-                            <button className="flex items-center gap-1 text-sm font-medium text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors">
-                                {t("nav.categories", language)}
-                                <ChevronDown className="w-4 h-4" />
-                            </button>
 
-                            <AnimatePresence>
-                                {isCategoriesOpen && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: 10 }}
-                                        className="absolute top-full left-0 mt-2 w-64 bg-[hsl(var(--card))] rounded-xl border border-[hsl(var(--border))] shadow-xl overflow-hidden"
-                                    >
-                                        {categories.map((category) => {
-                                            const Icon = categoryIcons[category.slug];
-                                            return (
-                                                <Link
-                                                    key={category.slug}
-                                                    href={`/products?category=${category.slug}`}
-                                                    className="flex items-center gap-3 px-4 py-3 hover:bg-[hsl(var(--muted))] transition-colors"
-                                                >
-                                                    <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
-                                                        <Icon className="w-4 h-4 text-white" />
-                                                    </div>
-                                                    <span className="text-sm font-medium">
-                                                        {t(category.key, language)}
-                                                    </span>
-                                                </Link>
-                                            );
-                                        })}
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
 
                         <Link
                             href="/products"
@@ -350,28 +295,7 @@ export function Navbar() {
                                 {t("nav.products", language)}
                             </Link>
 
-                            {/* Categories */}
-                            <div className="px-4 py-2">
-                                <p className="text-xs uppercase text-[hsl(var(--muted-foreground))] font-medium mb-2">
-                                    {t("nav.categories", language)}
-                                </p>
-                                <div className="grid grid-cols-2 gap-2">
-                                    {categories.map((category) => {
-                                        const Icon = categoryIcons[category.slug];
-                                        return (
-                                            <Link
-                                                key={category.slug}
-                                                href={`/products?category=${category.slug}`}
-                                                onClick={() => setIsMobileMenuOpen(false)}
-                                                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[hsl(var(--muted))] hover:bg-[hsl(var(--muted-foreground))/0.2] transition-colors"
-                                            >
-                                                <Icon className="w-4 h-4 text-[hsl(var(--primary))]" />
-                                                <span className="text-sm">{t(category.key, language)}</span>
-                                            </Link>
-                                        );
-                                    })}
-                                </div>
-                            </div>
+
 
                             {isAuthenticated ? (
                                 <>

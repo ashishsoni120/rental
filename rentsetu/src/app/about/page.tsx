@@ -86,10 +86,7 @@ export default function AboutPage() {
                         animate={{ opacity: 1, y: 0 }}
                     >
                         <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                            Making Rentals{" "}
-                            <span className="bg-clip-text text-transparent gradient-primary">
-                                Simple & Accessible
-                            </span>
+                            Making Rentals Simple & Accessible
                         </h1>
                         <p className="text-xl text-[hsl(var(--muted-foreground))] max-w-2xl mx-auto mb-8">
                             RentSetu bridges the gap between those who have and those who need.

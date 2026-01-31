@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
     Facebook,
     Twitter,
@@ -25,8 +26,13 @@ export function Footer() {
                     {/* Brand */}
                     <div className="col-span-2 lg:col-span-1">
                         <Link href="/" className="flex items-center gap-2 mb-4">
-                            <div className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center">
-                                <span className="text-white font-bold text-lg">R</span>
+                            <div className="w-10 h-10 relative rounded-xl overflow-hidden">
+                                <Image
+                                    src="/logo.jpg"
+                                    alt="RentSetu Logo"
+                                    fill
+                                    className="object-cover"
+                                />
                             </div>
                             <span className="font-bold text-xl">RentSetu</span>
                         </Link>

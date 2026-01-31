@@ -101,16 +101,16 @@ export default function AdminDashboard() {
     if (!isAuthenticated || !isAdmin) return null;
 
     return (
-        <div className="min-h-screen bg-slate-100 dark:bg-slate-900">
+        <div className="min-h-screen bg-[hsl(var(--background))]">
             <div className="flex">
-                {/* Sidebar - Dark Blue Theme */}
-                <aside className="w-64 min-h-screen bg-slate-900 dark:bg-slate-950 p-6 hidden lg:block fixed">
+                {/* Sidebar - Theme Light */}
+                <aside className="w-64 min-h-screen bg-[hsl(var(--card))] border-r border-[hsl(var(--border))] p-6 hidden md:block fixed z-30">
                     <div className="mb-8 pt-16">
-                        <h2 className="font-bold text-lg text-white flex items-center gap-2">
-                            <Shield className="w-5 h-5 text-red-500" />
+                        <h2 className="font-bold text-lg text-[hsl(var(--foreground))] flex items-center gap-2">
+                            <Shield className="w-5 h-5 text-[hsl(var(--primary))]" />
                             Admin Panel
                         </h2>
-                        <p className="text-sm text-slate-400">RentSetu Management</p>
+                        <p className="text-sm text-[hsl(var(--muted-foreground))]">RentSetu Management</p>
                     </div>
                     <nav className="space-y-2">
                         {[
@@ -123,10 +123,10 @@ export default function AdminDashboard() {
                                 key={item.id}
                                 onClick={() => setActiveTab(item.id as any)}
                                 className={cn(
-                                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-300 relative",
+                                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] relative",
                                     activeTab === item.id
-                                        ? "bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg"
-                                        : "hover:bg-slate-800"
+                                        ? "gradient-primary text-white shadow-lg"
+                                        : "hover:bg-[hsl(var(--muted))]"
                                 )}
                             >
                                 <item.icon className="w-5 h-5" />
@@ -142,7 +142,7 @@ export default function AdminDashboard() {
                 </aside>
 
                 {/* Main Content */}
-                <main className="flex-1 lg:ml-64 p-8 pt-24">
+                <main className="flex-1 md:ml-64 p-8 pt-24">
                     {/* Header */}
                     <div className="flex items-center justify-between mb-8">
                         <div>
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
                                 {activeTab === "users" && "Manage Users"}
                                 {activeTab === "approvals" && "Pending Approvals"}
                             </h1>
-                            <p className="text-slate-600 dark:text-slate-400 mt-1">
+                            <p className="text-[hsl(var(--muted-foreground))] mt-1">
                                 System Management & Analytics
                             </p>
                         </div>

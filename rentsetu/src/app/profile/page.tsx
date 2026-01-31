@@ -59,17 +59,17 @@ export default function ProfilePage() {
     if (!isAuthenticated || !user) return null;
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800 p-8 pt-24">
+        <div className="min-h-screen bg-[hsl(var(--background))] p-8 pt-24">
             <div className="max-w-4xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white dark:bg-gray-800 rounded-2xl border border-blue-100 dark:border-blue-900 overflow-hidden shadow-lg"
+                    className="bg-[hsl(var(--card))] rounded-2xl border border-[hsl(var(--border))] overflow-hidden shadow-lg"
                 >
-                    {/* Header - Blue Gradient */}
-                    <div className="relative h-32 gradient-blue">
+                    {/* Header - Primary Gradient */}
+                    <div className="relative h-32 gradient-primary">
                         <div className="absolute -bottom-12 left-8">
-                            <div className="w-24 h-24 rounded-2xl bg-white shadow-lg flex items-center justify-center text-4xl font-bold text-blue-600">
+                            <div className="w-24 h-24 rounded-2xl bg-white shadow-lg flex items-center justify-center text-4xl font-bold text-[hsl(var(--primary))]">
                                 {user.full_name?.[0]?.toUpperCase() || "U"}
                             </div>
                         </div>

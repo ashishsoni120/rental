@@ -274,3 +274,65 @@ export async function GET(request: Request) {
         );
     }
 }
+
+export async function POST(request: Request) {
+    try {
+        const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: "Supabase not configured" }, { status: 500 });
+        }
+
+        // 1. Auth Check
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError || !user) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
+        // 2. Vendor Check
+        const { data: vendor, error: vendorError } = await supabase
+            .from('vendors')
+            .select('id, is_active')
+            .eq('user_id', user.id)
+            .single();
+
+        if (vendorError || !vendor) {
+            return NextResponse.json({ error: "Vendor profile not found" }, { status: 403 });
+        }
+
+        if (!vendor.is_active) {
+            return NextResponse.json({ error: "Vendor account is not active" }, { status: 403 });
+        }
+
+        // 3. Parse Body
+        const body = await request.json();
+
+        // Basic Validation
+        if (!body.name || !body.daily_rate) {
+            return NextResponse.json({ error: "Name and Daily Rate are required" }, { status: 400 });
+        }
+
+        // 4. Insert Product
+        const { data: product, error: insertError } = await supabase
+            .from('products')
+            .insert({
+                ...body,
+                vendor_id: vendor.id,
+                is_published: true, // Default to true or logic based on body
+                created_at: new Date().toISOString(),
+                slug: body.name.toLowerCase().replace(/ /g, '-') + '-' + Date.now().toString().slice(-4)
+            })
+            .select()
+            .single();
+
+        if (insertError) {
+            console.error("Product insert error:", insertError);
+            return NextResponse.json({ error: insertError.message }, { status: 400 });
+        }
+
+        return NextResponse.json({ success: true, data: product });
+
+    } catch (error: any) {
+        console.error("Create product error:", error);
+        return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
+    }
+}

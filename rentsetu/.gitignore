@@ -2,7 +2,9 @@
 /node_modules
 /.pnp
 .pnp.js
+.pnp.*
 .yarn/install-state.gz
+package-lock.json
 
 # Testing
 /coverage
@@ -13,25 +15,33 @@
 
 # Production
 /build
+/dist
 
 # Misc
 .DS_Store
 *.pem
 *.log
+Thumbs.db
 
 # Debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+.npm
 
 # Local Env Files
-.env*.local
 .env
+.env.local
+.env.development
 .env.development.local
+.env.test
 .env.test.local
+.env.production
 .env.production.local
 # Allow example env files
+!.env.example
+!.env.sample
 !*.example
 !*.sample
 
@@ -51,8 +61,47 @@ next-env.d.ts
 .idea/
 *.swp
 *.swo
+*.sublime-*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache
+.temp
+
+# Storybook
+/storybook-static
+
+# PWA
+/public/sw.js
+/public/workbox-*.js
+/public/sw.js.map
+/public/workbox-*.js.map
+
+# ESLint
+.eslintcache
+
+# Prettier
+.prettiercache
+
+# Turbo
+.turbo
+
+# Playwright
+/playwright-report/
+/playwright/.cache/
+/test-results/
 
 # Ignored Project Directories
 /ai_setup_files
 /backend
 /database
+/rentsetu-backend

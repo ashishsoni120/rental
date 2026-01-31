@@ -65,7 +65,7 @@ export default function ConfirmationPage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-green-50 to-white dark:from-green-950/20 dark:to-gray-900 flex items-center justify-center p-4 pt-24">
+        <div className="min-h-screen bg-[hsl(var(--background))] flex items-center justify-center p-4 pt-24">
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -102,10 +102,10 @@ export default function ConfirmationPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
-                    className="bg-white dark:bg-gray-800 rounded-3xl border border-green-200 dark:border-green-800 overflow-hidden shadow-xl shadow-green-100 dark:shadow-green-900/20"
+                    className="bg-[hsl(var(--card))] rounded-3xl border border-[hsl(var(--border))] overflow-hidden shadow-xl"
                 >
                     {/* Order Number - Green Header */}
-                    <div className="gradient-green p-6 text-white text-center">
+                    <div className="gradient-primary p-6 text-white text-center">
                         <p className="text-white/80 text-sm mb-1">Order Number</p>
                         <p className="text-2xl font-bold">{order.order_number}</p>
                     </div>
@@ -124,12 +124,12 @@ export default function ConfirmationPage() {
 
                         {/* Rental Period */}
                         <div className="grid sm:grid-cols-2 gap-4">
-                            <div className="p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
-                                <div className="flex items-center gap-2 text-sm text-green-700 dark:text-green-300 mb-1">
+                            <div className="p-4 rounded-xl bg-[hsl(var(--primary))/0.1] border border-[hsl(var(--primary))/0.3]">
+                                <div className="flex items-center gap-2 text-sm text-[hsl(var(--primary))] mb-1">
                                     <Calendar className="w-4 h-4" />
                                     Pickup Date
                                 </div>
-                                <p className="font-semibold text-green-800 dark:text-green-200">
+                                <p className="font-semibold text-[hsl(var(--foreground))]">
                                     {new Date(order.rental_start).toLocaleDateString("en-IN", {
                                         weekday: "short",
                                         day: "numeric",
@@ -138,12 +138,12 @@ export default function ConfirmationPage() {
                                     })}
                                 </p>
                             </div>
-                            <div className="p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
-                                <div className="flex items-center gap-2 text-sm text-green-700 dark:text-green-300 mb-1">
+                            <div className="p-4 rounded-xl bg-[hsl(var(--primary))/0.1] border border-[hsl(var(--primary))/0.3]">
+                                <div className="flex items-center gap-2 text-sm text-[hsl(var(--primary))] mb-1">
                                     <Calendar className="w-4 h-4" />
                                     Return Date
                                 </div>
-                                <p className="font-semibold text-green-800 dark:text-green-200">
+                                <p className="font-semibold text-[hsl(var(--foreground))]">
                                     {new Date(order.rental_end).toLocaleDateString("en-IN", {
                                         weekday: "short",
                                         day: "numeric",
@@ -156,7 +156,7 @@ export default function ConfirmationPage() {
 
                         {/* Items */}
                         <div>
-                            <h3 className="font-semibold mb-3 flex items-center gap-2 text-green-700 dark:text-green-300">
+                            <h3 className="font-semibold mb-3 flex items-center gap-2 text-[hsl(var(--primary))]">
                                 <Package className="w-5 h-5" />
                                 Rental Items
                             </h3>
@@ -171,7 +171,7 @@ export default function ConfirmationPage() {
                         </div>
 
                         {/* Pricing Summary */}
-                        <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
+                        <div className="bg-[hsl(var(--muted))] rounded-xl p-4">
                             <div className="space-y-2 text-sm">
                                 <div className="flex justify-between">
                                     <span className="text-[hsl(var(--muted-foreground))]">Subtotal</span>
@@ -185,16 +185,16 @@ export default function ConfirmationPage() {
                                     <span className="text-[hsl(var(--muted-foreground))]">Security Deposit (Refundable)</span>
                                     <span>{formatPrice(order.security_deposit)}</span>
                                 </div>
-                                <div className="flex justify-between text-lg font-bold pt-3 border-t border-gray-200 dark:border-gray-600">
+                                <div className="flex justify-between text-lg font-bold pt-3 border-t border-[hsl(var(--border))]">
                                     <span>Total Paid</span>
-                                    <span className="text-green-600 dark:text-green-400">{formatPrice(order.total)}</span>
+                                    <span className="text-[hsl(var(--primary))]">{formatPrice(order.total)}</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Pickup Location */}
-                        <div className="p-4 rounded-xl bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600">
-                            <h3 className="font-semibold mb-2 flex items-center gap-2 text-green-700 dark:text-green-300">
+                        <div className="p-4 rounded-xl bg-[hsl(var(--card))] border border-[hsl(var(--border))]">
+                            <h3 className="font-semibold mb-2 flex items-center gap-2 text-[hsl(var(--primary))]">
                                 <MapPin className="w-5 h-5" />
                                 Pickup Location
                             </h3>
@@ -232,7 +232,7 @@ export default function ConfirmationPage() {
                     A confirmation email has been sent to your registered email address.
                     <br />
                     For any queries, contact us at{" "}
-                    <a href="tel:+911800123456" className="text-green-600 dark:text-green-400 font-medium hover:underline">
+                    <a href="tel:+911800123456" className="text-[hsl(var(--primary))] font-medium hover:underline">
                         +91 1800-123-4567
                     </a>
                 </motion.p>

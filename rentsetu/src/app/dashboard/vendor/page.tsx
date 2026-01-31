@@ -89,13 +89,13 @@ export default function VendorDashboard() {
     if (!isAuthenticated || !vendor) return null;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
+        <div className="min-h-screen bg-[hsl(var(--background))]">
             <div className="flex">
-                {/* Sidebar - Dark Blue Theme */}
-                <aside className="w-64 min-h-screen bg-slate-800 dark:bg-slate-950 p-6 hidden lg:block fixed">
+                {/* Sidebar - Theme Light */}
+                <aside className="w-64 min-h-screen bg-[hsl(var(--card))] border-r border-[hsl(var(--border))] p-6 hidden md:block fixed z-30">
                     <div className="mb-8 pt-16">
-                        <h2 className="font-bold text-lg text-white">{vendor.business_name}</h2>
-                        <p className="text-sm text-slate-400">{vendor.city}</p>
+                        <h2 className="font-bold text-lg text-[hsl(var(--foreground))]">{vendor.business_name}</h2>
+                        <p className="text-sm text-[hsl(var(--muted-foreground))]">{vendor.city}</p>
                     </div>
                     <nav className="space-y-2">
                         {[
@@ -107,10 +107,10 @@ export default function VendorDashboard() {
                                 key={item.id}
                                 onClick={() => setActiveTab(item.id as any)}
                                 className={cn(
-                                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-300",
+                                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]",
                                     activeTab === item.id
-                                        ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg"
-                                        : "hover:bg-slate-700"
+                                        ? "gradient-primary text-white shadow-lg"
+                                        : "hover:bg-[hsl(var(--muted))]"
                                 )}
                             >
                                 <item.icon className="w-5 h-5" />
@@ -121,7 +121,7 @@ export default function VendorDashboard() {
                 </aside>
 
                 {/* Main Content */}
-                <main className="flex-1 lg:ml-64 p-8 pt-24">
+                <main className="flex-1 md:ml-64 p-8 pt-24">
                     {/* Header */}
                     <div className="flex items-center justify-between mb-8">
                         <div>

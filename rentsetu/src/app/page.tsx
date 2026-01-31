@@ -189,11 +189,7 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[hsl(var(--foreground))] leading-tight mb-6">
-                {t("hero.title1", language)}
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--secondary))]">
-                  {t("hero.title2", language)}
-                </span>
+                {t("hero.title1", language)}{" "}{t("hero.title2", language)}
               </h1>
 
               <p className="text-lg text-[hsl(var(--muted-foreground))] mb-8 max-w-lg">

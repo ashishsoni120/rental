@@ -131,7 +131,7 @@ export default function OrdersPage() {
 
                 {/* Filters - Blue Theme */}
                 <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
-                    <Filter className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    <Filter className="w-4 h-4 text-[hsl(var(--primary))]" />
                     {["all", "active", "pending", "completed", "cancelled"].map((status) => (
                         <button
                             key={status}
@@ -154,7 +154,7 @@ export default function OrdersPage() {
                         <div className="text-center py-12 bg-[hsl(var(--card))] rounded-2xl border border-[hsl(var(--border))]">
                             <Package className="w-12 h-12 mx-auto text-[hsl(var(--muted-foreground))] mb-4" />
                             <h3 className="text-lg font-semibold mb-2 text-[hsl(var(--foreground))]">No orders found</h3>
-                            <p className="text-gray-600 dark:text-gray-400">
+                            <p className="text-[hsl(var(--muted-foreground))]">
                                 You don't have any {filter !== "all" ? filter : ""} orders yet.
                             </p>
                         </div>
@@ -167,14 +167,14 @@ export default function OrdersPage() {
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: index * 0.1 }}
-                                    className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                                    className="bg-[hsl(var(--card))] rounded-2xl border border-[hsl(var(--border))] overflow-hidden shadow-sm hover:shadow-md transition-shadow"
                                 >
                                     {/* Order Header */}
                                     <div className="p-4 border-b border-[hsl(var(--border))] flex items-center justify-between flex-wrap gap-4 bg-[hsl(var(--muted))/0.3]">
                                         <div className="flex items-center gap-4">
                                             <div>
-                                                <p className="font-semibold text-gray-900 dark:text-white">{order.order_number}</p>
-                                                <p className="text-sm text-gray-600 dark:text-gray-400">
+                                                <p className="font-semibold text-[hsl(var(--foreground))]">{order.order_number}</p>
+                                                <p className="text-sm text-[hsl(var(--muted-foreground))]">
                                                     {new Date(order.created_at).toLocaleDateString("en-IN", {
                                                         day: "numeric",
                                                         month: "short",

@@ -95,7 +95,11 @@ export class ProductService {
             // Attempt Supabase fetch
             const { category, search, city, minPrice, maxPrice, sortBy, page = 1, limit = 12 } = filters;
 
-            if (!supabase['supabaseUrl'] || !supabase['supabaseKey']) {
+            // Check if Supabase is properly configured via env vars
+            const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+            const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
+
+            if (!supabaseUrl || !supabaseKey || !supabase) {
                 throw new Error("Supabase not configured");
             }
 
@@ -140,7 +144,7 @@ export class ProductService {
                 };
             }
         } catch (error) {
-            console.warn("Supabase Fetch Failed, falling back to mock");
+            console.warn("Supabase Fetch Failed, falling back to mock. Error:", error);
         }
 
         // Fallback

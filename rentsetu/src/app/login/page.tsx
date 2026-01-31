@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
@@ -119,10 +120,15 @@ export default function LoginPage() {
                 >
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-2 mb-8">
-                        <div className="w-10 h-10 rounded-xl gradient-blue flex items-center justify-center">
-                            <span className="text-white font-bold text-xl">R</span>
+                        <div className="w-10 h-10 relative rounded-xl overflow-hidden">
+                            <Image
+                                src="/logo.jpg"
+                                alt="RentSetu Logo"
+                                fill
+                                className="object-cover"
+                            />
                         </div>
-                        <span className="font-bold text-2xl text-gray-900 dark:text-white">RentSetu</span>
+                        <span className="font-bold text-2xl text-[hsl(var(--foreground))]">RentSetu</span>
                     </Link>
 
                     {/* Header */}
@@ -206,7 +212,7 @@ export default function LoginPage() {
                                 <span>Admin:</span>
                                 <span className="font-mono text-[hsl(var(--foreground))]">admin@rentsetu.in</span>
                             </div>
-                            <div className="pt-1 mt-1 border-t border-dashed border-blue-200 dark:border-blue-800 text-center text-[hsl(var(--muted-foreground))] opacity-75">
+                            <div className="pt-1 mt-1 border-t border-dashed border-[hsl(var(--border))] text-center text-[hsl(var(--muted-foreground))] opacity-75">
                                 Password: Any 6+ characters
                             </div>
                         </div>

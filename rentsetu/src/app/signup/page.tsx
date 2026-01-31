@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -132,8 +133,13 @@ export default function SignupPage() {
                 >
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-2 mb-6">
-                        <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center">
-                            <span className="text-white font-bold text-xl">R</span>
+                        <div className="w-10 h-10 relative rounded-xl overflow-hidden">
+                            <Image
+                                src="/logo.jpg"
+                                alt="RentSetu Logo"
+                                fill
+                                className="object-cover"
+                            />
                         </div>
                         <span className="font-bold text-2xl">RentSetu</span>
                     </Link>

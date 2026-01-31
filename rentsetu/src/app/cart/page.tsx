@@ -54,7 +54,7 @@ export default function CartPage() {
     }
 
     return (
-        <div className="min-h-screen bg-[hsl(var(--muted))/0.3]">
+        <div className="min-h-screen bg-[hsl(var(--background))]">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 pt-24">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8">
@@ -254,7 +254,7 @@ export default function CartPage() {
 
                             {/* GST Notice */}
                             <div className="flex items-start gap-2 py-4 text-sm">
-                                <AlertCircle className="w-4 h-4 mt-0.5 text-blue-500 flex-shrink-0" />
+                                <AlertCircle className="w-4 h-4 mt-0.5 text-[hsl(var(--primary))] flex-shrink-0" />
                                 <p className="text-[hsl(var(--muted-foreground))]">
                                     {gst.isInterstate
                                         ? "IGST applicable for interstate orders"
